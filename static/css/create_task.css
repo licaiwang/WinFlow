@@ -1,0 +1,122 @@
+/* 基本環境設定 */
+body { 
+    background-color: #121212; 
+    color: #e0e0e0; 
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace; 
+}
+
+h4 { letter-spacing: 2px; }
+
+/* Card 容器 */
+.card { 
+    background-color: #1e1e1e; 
+    border: 1px solid #333; 
+    color: #fff; 
+    border-radius: 4px; 
+}
+
+.card-header { 
+    background-color: #252526 !important; 
+    border-bottom: 1px solid #333; 
+    font-size: 0.85rem; 
+}
+
+/* 輸入框樣式 */
+.form-control { 
+    background-color: #2d2d2d; 
+    border: 1px solid #3e3e42; 
+    color: #9cdcfe; 
+    border-radius: 2px;
+}
+
+/* 修正：優化 Placeholder 顏色，使其更易讀 */
+.form-control::placeholder {
+    color: #757575 !important;
+    opacity: 1;
+}
+
+.form-control:focus { 
+    background-color: #2d2d2d; 
+    color: #fff; 
+    border-color: #007acc; 
+    box-shadow: none; 
+}
+
+/* 標籤樣式 */
+.label-text { 
+    color: #858585; 
+    font-size: 0.75rem; 
+    text-transform: uppercase; 
+    margin-bottom: 4px; 
+}
+
+/* 表格樣式 */
+.table-dark { background-color: #1e1e1e; }
+.table-dark th { border-color: #333; color: #858585; }
+.table-dark td { border-color: #333; vertical-align: middle; }
+
+/* 刪除按鈕 (X) 樣式 */
+.btn-delete-x {
+    color: #ff5f56;
+    background: transparent;
+    border: 1px solid #ff5f56;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    line-height: 1;
+    padding: 0;
+    transition: 0.2s;
+}
+
+.btn-delete-x:hover {
+    background-color: #ff5f56;
+    color: #fff;
+}
+
+/* 功能按鈕 */
+.btn-preview { background-color: #0e639c; border: none; color: white; }
+.btn-preview:hover { background-color: #1177bb; }
+
+.btn-commit { font-weight: bold; letter-spacing: 1px; }
+
+/* 新增時間欄位的樣式 */
+.text-timestamp {
+    color: #888;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+/* 讓表格欄位更平衡 */
+.table-dark th, .table-dark td {
+    padding: 12px 8px;
+}
+
+/* 下拉選單樣式優化 */
+.form-select {
+    background-color: #2d2d2d;
+    border: 1px solid #3e3e42;
+    color: #9cdcfe;
+    border-radius: 2px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23858585' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+}
+
+.form-select:focus {
+    background-color: #2d2d2d;
+    color: #fff;
+    border-color: #007acc;
+    box-shadow: none;
+}
+
+/* 修正下拉選單內的選項顏色 (針對部分瀏覽器) */
+.form-select option {
+    background-color: #1e1e1e;
+    color: #fff;
+}
+
+/* 針對 disabled 的預設選項 */
+.form-select option:disabled {
+    color: #757575;
+}

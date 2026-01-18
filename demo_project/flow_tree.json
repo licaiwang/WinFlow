@@ -1,0 +1,186 @@
+{
+    "task_id": "1ea7a52a-1cf0-44ed-beaa-7f2ef26da85a",
+    "root": [
+        "demoFlow1_Stage1"
+    ],
+    "demoFlow1_Stage1": {
+        "purpose": "demoFlow1",
+        "parent": [
+            ""
+        ],
+        "child": [
+            "demoFlow1_Stage2"
+        ],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow1//output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow1/demoFlow1_Stage1/output/done"
+        ]
+    },
+    "demoFlow1_Stage2": {
+        "purpose": "demoFlow1",
+        "parent": [
+            "demoFlow1_Stage1"
+        ],
+        "child": [
+            "demoFlow1_Stage3"
+        ],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow1/demoFlow1_Stage1/output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow1/demoFlow1_Stage2/output/done"
+        ]
+    },
+    "demoFlow1_Stage3": {
+        "purpose": "demoFlow1",
+        "parent": [
+            "demoFlow1_Stage2"
+        ],
+        "child": [
+            "demoFlow1_Stage4"
+        ],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow1/demoFlow1_Stage2/output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow1/demoFlow1_Stage3/output/done"
+        ]
+    },
+    "demoFlow1_Stage4": {
+        "purpose": "demoFlow1",
+        "parent": [
+            "demoFlow1_Stage3"
+        ],
+        "child": [
+            "demoFlow1_Stage5"
+        ],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow1/demoFlow1_Stage3/output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow1/demoFlow1_Stage4/output/done"
+        ]
+    },
+    "demoFlow2_Stage1": {
+        "purpose": "demoFlow2",
+        "parent": [
+            ""
+        ],
+        "child": [
+            "demoFlow2_Stage2"
+        ],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow2//output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow2/demoFlow2_Stage1/output/done"
+        ]
+    },
+    "demoFlow3_Stage1": {
+        "purpose": "demoFlow3",
+        "parent": [
+            ""
+        ],
+        "child": [
+            "demoFlow3_Stage2",
+            "demoFlow3_Stage5"
+        ],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3//output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage1/output/done"
+        ]
+    },
+    "demoFlow3_Stage2": {
+        "purpose": "demoFlow3",
+        "parent": [
+            "demoFlow3_Stage1"
+        ],
+        "child": [
+            "demoFlow3_Stage3"
+        ],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage1/output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage2/output/done"
+        ]
+    },
+    "demoFlow3_Stage3": {
+        "purpose": "demoFlow3",
+        "parent": [
+            "demoFlow3_Stage2"
+        ],
+        "child": [
+            "demoFlow3_Stage4"
+        ],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage2/output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage3/output/done"
+        ]
+    },
+    "demoFlow3_Stage4": {
+        "purpose": "demoFlow3",
+        "parent": [
+            "demoFlow3_Stage3"
+        ],
+        "child": [
+            "demoFlow3_Stage5"
+        ],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage3/output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage4/output/done"
+        ]
+    },
+    "demoFlow3_Stage5": {
+        "purpose": "demoFlow3",
+        "parent": [
+            "demoFlow3_Stage1",
+            "demoFlow3_Stage4"
+        ],
+        "child": [
+            "demoFlow3_Stage6",
+            "demoFlow3_Stage7"
+        ],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage1/output/done",
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage4/output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage5/output/done"
+        ]
+    },
+    "demoFlow3_Stage6": {
+        "purpose": "demoFlow3",
+        "parent": [
+            "demoFlow3_Stage5"
+        ],
+        "child": [],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage5/output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage6/output/done"
+        ]
+    },
+    "demoFlow3_Stage7": {
+        "purpose": "demoFlow3",
+        "parent": [
+            "demoFlow3_Stage5"
+        ],
+        "child": [],
+        "input": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage5/output/done"
+        ],
+        "output": [
+            "/home/wclizo/WinFlow/demo_project/demoFlow3/demoFlow3_Stage7/output/done"
+        ]
+    }
+}
