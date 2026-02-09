@@ -1,0 +1,71 @@
+/* Main Layout */
+#main-layout {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 70px); /* Subtract navbar height */
+    background-color: #f4f7f6;
+}
+
+/* DAG Container - The canvas area */
+#dag-container {
+    flex: 1;
+    position: relative;
+    margin: 1rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    border: 1px solid #eaedf0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Mermaid Wrapper */
+#mermaid-wrapper {
+    width: 100%;
+    flex: 1;
+    min-height: 0; /* Crucial for flex nested scrolling/sizing */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Dot Grid Pattern */
+    background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+}
+
+/* Mermaid SVG specific */
+.mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* Modern Node Styling */
+.mermaid .node rect, .mermaid .node circle, .mermaid .node polygon {
+    stroke-width: 2px !important;
+    rx: 6px !important;
+    ry: 6px !important;
+}
+
+/* Status Colors - Pastel/Modern */
+.mermaid .SUCCESS rect { fill: #e6f4ea !important; stroke: #34a853 !important; }
+.mermaid .SUCCESS .nodeLabel { color: #1e7e34 !important; font-weight: 600; }
+
+.mermaid .RUNNING rect { fill: #e8f0fe !important; stroke: #4285f4 !important; }
+.mermaid .RUNNING .nodeLabel { color: #1967d2 !important; font-weight: 600; }
+
+.mermaid .FAILED rect { fill: #fce8e6 !important; stroke: #ea4335 !important; }
+.mermaid .FAILED .nodeLabel { color: #c5221f !important; font-weight: 600; }
+
+.mermaid .WAIT rect { fill: #f8f9fa !important; stroke: #bdc1c6 !important; stroke-dasharray: 4 4; }
+.mermaid .WAIT .nodeLabel { color: #5f6368 !important; }
+
+/* Hover effects */
+.mermaid .node {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mermaid .node:hover rect {
+    filter: brightness(0.95);
+    stroke-width: 3px !important;
+}

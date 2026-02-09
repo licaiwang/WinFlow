@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from main.views import create_task
+from main.views import create_task, task_detail_view, monitor_all_task
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('create/',create_task, name='create_task'),
+    path('monitor/', monitor_all_task, name='monitor_tasks'),
+    path('task/<uuid:task_id>/', task_detail_view, name='task_detail'),
 ]

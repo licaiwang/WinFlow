@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Workflow Monitor - {{ task.purpose }}{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/task_detail.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">{% endblock %}
+
+
+{% block layout %}
+<div id="main-layout">
+    <main id="dag-container">
+        <div class="d-flex justify-content-between align-items-center px-4 py-3 border-bottom bg-white">
+            <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle" style="width: 40px; height: 40px;">
+                    <i class="bi bi-diagram-3-fill fs-5"></i>
+                </div>
+                <div>
+                    <h5 class="mb-0 fw-bold text-dark">{{ task.working_area }}</h5>
+                    <small class="text-muted" style="font-family: monospace;">ID: {{ task.uuid|truncatechars:13 }}</small>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-4">
+                <div class="text-end lh-1">
+                    <div class="text-uppercase text-muted fw-bold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Owner</div>
+                    <span class="fw-semibold text-dark small">{{ task.owner }}</span>
+                </div>
+                <div class="vr text-muted opacity-25 my-1"></div>
+                <div class="text-end lh-1">
+                    <div class="text-uppercase text-muted fw-bold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Status</div>
+                    <span class="badge bg-dark rounded-pill fw-normal px-3 py-1 mt-1">{{ task.status }}</span>
+                </div>
+                <div class="vr text-muted opacity-25 my-1"></div>
+                <button onclick="location.reload()" class="btn btn-light border btn-sm rounded-pill px-3 fw-medium text-secondary">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+                </button>
+            </div>
+        </div>
+
+        <div id="mermaid-wrapper" class="mermaid">
+            {{ mermaid_chart|safe }}
+        </div>
+    </main>
+</div>
+
+<div class="modal fade" id="nodeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalNodeName">Stage Name</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <small class="text-muted">Status</small>
+                        <div id="modalStatus" class="fw-bold fs-5">-</div>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <small class="text-muted">Last Update</small>
+                        <div id="modalTime" class="text-secondary">-</div>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <small class="text-muted d-block">Purpose</small>
+                        <p id="modalPurpose" class="lead fs-6"></p>
+                    </div>
+                    <div class="col-12">
+                        <small class="text-muted d-block">Input JSON</small>
+                        <pre id="modalInput" style="background: #272822; color: #f8f8f2; padding: 15px; border-radius: 5px; max-height: 250px; overflow: auto;"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="stage-data" type="application/json">
+{{ stages_json|safe }}
+</script>
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+<script src="{% static 'js/task_detail.js' %}"></script>
+{% endblock %}
+
+{% endblock %}

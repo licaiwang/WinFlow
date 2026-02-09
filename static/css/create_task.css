@@ -1,122 +1,94 @@
-/* 基本環境設定 */
-body { 
-    background-color: #121212; 
-    color: #e0e0e0; 
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace; 
+body {
+    background-color: #f4f7f6;
 }
 
-h4 { letter-spacing: 2px; }
-
-/* Card 容器 */
-.card { 
-    background-color: #1e1e1e; 
-    border: 1px solid #333; 
-    color: #fff; 
-    border-radius: 4px; 
+/* Container styling matching task_detail */
+.create-task-container {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eaedf0;
+    overflow: hidden;
+    margin-bottom: 2rem;
 }
 
-.card-header { 
-    background-color: #252526 !important; 
-    border-bottom: 1px solid #333; 
-    font-size: 0.85rem; 
+/* Header Section */
+.header-section {
+    background-color: #fff;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #eaedf0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* 輸入框樣式 */
-.form-control { 
-    background-color: #2d2d2d; 
-    border: 1px solid #3e3e42; 
-    color: #9cdcfe; 
-    border-radius: 2px;
+.header-title {
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
-/* 修正：優化 Placeholder 顏色，使其更易讀 */
-.form-control::placeholder {
-    color: #757575 !important;
-    opacity: 1;
+/* Body Section */
+.body-section {
+    padding: 1.5rem;
 }
 
-.form-control:focus { 
-    background-color: #2d2d2d; 
-    color: #fff; 
-    border-color: #007acc; 
-    box-shadow: none; 
+/* Table Styling */
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
 }
 
-/* 標籤樣式 */
-.label-text { 
-    color: #858585; 
-    font-size: 0.75rem; 
-    text-transform: uppercase; 
-    margin-bottom: 4px; 
+.custom-table th {
+    background-color: #f8f9fa;
+    color: #555;
+    font-weight: 600;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eaedf0;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
 }
 
-/* 表格樣式 */
-.table-dark { background-color: #1e1e1e; }
-.table-dark th { border-color: #333; color: #858585; }
-.table-dark td { border-color: #333; vertical-align: middle; }
+.custom-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eaedf0;
+    vertical-align: middle;
+    color: #333;
+}
 
-/* 刪除按鈕 (X) 樣式 */
+.custom-table tr:last-child td {
+    border-bottom: none;
+}
+
+.custom-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Buttons & Badges */
 .btn-delete-x {
-    color: #ff5f56;
-    background: transparent;
-    border: 1px solid #ff5f56;
-    border-radius: 50%;
-    width: 24px;
-    height: 24px;
-    line-height: 1;
-    padding: 0;
-    transition: 0.2s;
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-size: 1rem;
+    padding: 4px;
+    cursor: pointer;
+    transition: color 0.2s;
 }
 
 .btn-delete-x:hover {
-    background-color: #ff5f56;
-    color: #fff;
+    color: #a71d2a;
 }
 
-/* 功能按鈕 */
-.btn-preview { background-color: #0e639c; border: none; color: white; }
-.btn-preview:hover { background-color: #1177bb; }
-
-.btn-commit { font-weight: bold; letter-spacing: 1px; }
-
-/* 新增時間欄位的樣式 */
-.text-timestamp {
-    color: #888;
-    font-size: 0.8rem;
-    font-style: italic;
-}
-
-/* 讓表格欄位更平衡 */
-.table-dark th, .table-dark td {
-    padding: 12px 8px;
-}
-
-/* 下拉選單樣式優化 */
-.form-select {
-    background-color: #2d2d2d;
-    border: 1px solid #3e3e42;
-    color: #9cdcfe;
-    border-radius: 2px;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23858585' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 0.75rem center;
-    background-size: 16px 12px;
-}
-
-.form-select:focus {
-    background-color: #2d2d2d;
-    color: #fff;
-    border-color: #007acc;
-    box-shadow: none;
-}
-
-/* 修正下拉選單內的選項顏色 (針對部分瀏覽器) */
-.form-select option {
-    background-color: #1e1e1e;
-    color: #fff;
-}
-
-/* 針對 disabled 的預設選項 */
-.form-select option:disabled {
-    color: #757575;
+.tag-badge {
+    background-color: #e2e6ea;
+    color: #495057;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-weight: 500;
 }
